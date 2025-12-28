@@ -1,150 +1,288 @@
-@keyframes fade {
+/* Animações para o tablet */
+
+@keyframes fadeIn {
     from {
         opacity: 0;
+        transform: translate(-50%, -50%) scale(0.9);
     }
-
     to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.9);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
         opacity: 1;
     }
 }
 
-@keyframes hide {
+@keyframes slideDown {
     from {
+        transform: translateY(0);
         opacity: 1;
     }
-
     to {
+        transform: translateY(100%);
         opacity: 0;
     }
 }
 
-.fade {
-    animation-name: fade;
-    animation-duration: 600ms;
-    animation-fill-mode: backwards; 
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 255, 0, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(0, 255, 0, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 255, 0, 0);
+    }
 }
 
-.hide {
-    animation-name: hide;
-    animation-duration: 600ms;
-    animation-fill-mode: backwards; 
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
 }
 
+@keyframes glow {
+    0%, 100% {
+        text-shadow: 0 0 5px rgba(0, 243, 255, 0.5);
+    }
+    50% {
+        text-shadow: 0 0 20px rgba(0, 243, 255, 0.8), 0 0 30px rgba(0, 243, 255, 0.6);
+    }
+}
 
-@keyframes appear {
+@keyframes rotate {
     from {
-        background-color: #F5F5F5;
+        transform: rotate(0deg);
     }
-
     to {
-        background-color: #0095F4;
+        transform: rotate(360deg);
     }
 }
 
-.active {
-    animation-name: appear;
-    animation-duration: 800ms;
-    animation-fill-mode: backwards; 
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-5px);
+    }
+    20%, 40%, 60%, 80% {
+        transform: translateX(5px);
+    }
 }
 
-@keyframes sizeM{
+/* Classes de animação */
+.fade-in {
+    animation: fadeIn 0.5s ease forwards;
+}
+
+.fade-out {
+    animation: fadeOut 0.5s ease forwards;
+}
+
+.slide-up {
+    animation: slideUp 0.3s ease forwards;
+}
+
+.slide-down {
+    animation: slideDown 0.3s ease forwards;
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+.bounce {
+    animation: bounce 1s infinite;
+}
+
+.glow {
+    animation: glow 2s infinite;
+}
+
+.rotate {
+    animation: rotate 2s linear infinite;
+}
+
+.shake {
+    animation: shake 0.5s ease;
+}
+
+/* Transições suaves */
+.equip-btn,
+.nav-btn,
+.weapon-card,
+.utility-card,
+.kit-card {
+    transition: all 0.3s ease;
+}
+
+/* Hover effects */
+.equip-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.nav-btn:hover {
+    transform: translateY(-2px);
+}
+
+.weapon-card:hover,
+.utility-card:hover,
+.kit-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Animações de entrada para cards */
+.weapon-card,
+.utility-card,
+.kit-card {
+    animation: fadeIn 0.5s ease backwards;
+}
+
+.weapon-card:nth-child(1) { animation-delay: 0.1s; }
+.weapon-card:nth-child(2) { animation-delay: 0.2s; }
+.weapon-card:nth-child(3) { animation-delay: 0.3s; }
+.weapon-card:nth-child(4) { animation-delay: 0.4s; }
+.weapon-card:nth-child(5) { animation-delay: 0.5s; }
+.weapon-card:nth-child(6) { animation-delay: 0.6s; }
+.weapon-card:nth-child(7) { animation-delay: 0.7s; }
+.weapon-card:nth-child(8) { animation-delay: 0.8s; }
+
+.utility-card:nth-child(1) { animation-delay: 0.1s; }
+.utility-card:nth-child(2) { animation-delay: 0.2s; }
+.utility-card:nth-child(3) { animation-delay: 0.3s; }
+.utility-card:nth-child(4) { animation-delay: 0.4s; }
+.utility-card:nth-child(5) { animation-delay: 0.5s; }
+.utility-card:nth-child(6) { animation-delay: 0.6s; }
+
+.kit-card:nth-child(1) { animation-delay: 0.1s; }
+.kit-card:nth-child(2) { animation-delay: 0.2s; }
+
+/* Animações de loading */
+@keyframes loading {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(0, 243, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #00f3ff;
+    animation: loading 1s ease-in-out infinite;
+}
+
+/* Progress bar animation */
+@keyframes progress {
     from {
-        height: 0;
-        width: 0;
+        width: 0%;
     }
-
     to {
-        height: 1;
-        width: 1;
+        width: var(--target-width);
     }
 }
 
-
-.product-unit {
-    animation-name: sizeM;
-    animation-duration: 800ms;
-    animation-fill-mode: backwards; 
+.progress-animate {
+    animation: progress 1s ease-out forwards;
 }
 
-
-@keyframes up1{
+/* Tooltip animations */
+@keyframes tooltipFadeIn {
     from {
-        transform: translateY(100%);
+        opacity: 0;
+        transform: translateY(10px);
     }
-
     to {
-        transform: translateY(0%);
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
-.up {
-    animation-name: up1;
-    animation-duration: 600ms;
-    animation-fill-mode: backwards; 
+.tooltip {
+    animation: tooltipFadeIn 0.3s ease;
 }
 
-
-@keyframes down1{
-    from {
-        transform: translateY(0%);
+/* Button click animation */
+@keyframes buttonClick {
+    0% {
+        transform: scale(1);
     }
-
-    to {
-        transform: translateY(100%);
+    50% {
+        transform: scale(0.95);
     }
-}
-
-.down {
-    animation-name: down1;
-    animation-duration: 600ms;
-    animation-fill-mode: backwards; 
-}
-
-@keyframes width{
-    from {
-        width: 0;
-    }
-
-    to {
-        width: 1;
+    100% {
+        transform: scale(1);
     }
 }
 
-.width {
-    animation-name: width;
-    animation-duration: 600ms;
-    animation-fill-mode: backwards; 
+.button-click {
+    animation: buttonClick 0.2s ease;
 }
 
-@keyframes border{
-    from {
-        border-bottom: solid 0px transparent;
+/* Success animation */
+@keyframes success {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
     }
-
-    to {
-        border-bottom: solid 5px #0196f4;
+    50% {
+        transform: scale(1.1);
     }
-}
-
-.border {
-    animation-name: border;
-    animation-duration: 600ms;
-    animation-fill-mode: backwards; 
-}
-
-
-@keyframes left{
-    from {
-        transform: translateX(-100%);
-    }
-
-    to {
-        transform: translateX(0%);
+    100% {
+        transform: scale(1);
+        opacity: 1;
     }
 }
 
-.left {
-    animation-name: left;
-    animation-duration: 600ms;
-    animation-fill-mode: backwards; 
+.success-animation {
+    animation: success 0.5s ease;
+}
+
+/* Error animation */
+@keyframes error {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-5px);
+    }
+    20%, 40%, 60%, 80% {
+        transform: translateX(5px);
+    }
+}
+
+.error-animation {
+    animation: error 0.5s ease;
 }

@@ -1,185 +1,212 @@
-----------------------------------------------------------------
----------------------EDIT BY: ZR SRORE
-----------------------------------------------------------------
 local Tunnel = module("vrp","lib/Tunnel")
 local Proxy = module("vrp","lib/Proxy")
 vRP = Proxy.getInterface("vRP")
 client = {}
 Tunnel.bindInterface("_arsenal",client)
 
-inMenu = true
-local Menu = true
+-- Configurações
+local showTextUI = false
+local isTabletOpen = false
+local checkDistance = 2.0 -- Raio de 2 metros
 
-local arsenal = {   ---- CDS DOS ARSENAL 
-	{ 453.63, -999.94, 35.06 },
-	{ 1836.99,3682.68,38.93 }, 
-	{ -381.17,-1028.24,-1.99 }, 
-	{ -1216.19, -2278.02, 14.57 }, 
-	{ -1191.71, -1729.18, 4.58 },
-	{ -1469.98, -989.7, 7.72 },
-	{ 474.39, -1148.66, 29.94 },
-	{ 283.88, -325.35, 45.28 },
-	{ -509.68, -112.65, 39.46 },
-	{ 1034.77, -236.05, 71.49 },
-	{ 1155.24, 749.9, 154.36 },
-	{ 1448.34, 3549.68, 40.47 },
-	{ 2605.07, 5342.35, 47.6 },
-	{ 1076.52, -191.24, 71.71 },
+-- Coordenadas dos arsenais
+local arsenalCoords = {
+    vector3(457.09, -996.76, 35.06),
+    vector3(1836.99, 3682.68, 38.93),
+    vector3(-381.17, -1028.24, -1.99),
+    vector3(-1216.19, -2278.02, 14.57),
+    vector3(-1191.71, -1729.18, 4.58),
+    vector3(-1469.98, -989.7, 7.72),
+    vector3(474.39, -1148.66, 29.94),
+    vector3(283.88, -325.35, 45.28),
+    vector3(-509.68, -112.65, 39.46),
+    vector3(1034.77, -236.05, 71.49),
+    vector3(1155.24, 749.9, 154.36),
+    vector3(1448.34, 3549.68, 40.47),
+    vector3(2605.07, 5342.35, 47.6),
+    vector3(1076.52, -191.24, 71.71)
 }
 
-
-
-Citizen.CreateThread(function()
-	SetNuiFocus(false,false)
-	while true do
-		sleep = 1000
-		
-		for _,lugares in pairs(arsenal) do
-		local x,y,z = table.unpack(lugares)
-		local distance = GetDistanceBetweenCoords(GetEntityCoords(GetPlayerPed(-1)),x,y,z,true)
-        
-
-		if distance <= 3 then
-			sleep = 5
-			DrawMarker(41, x,y,z-0.6,0,0,0,0.0,0,0,0.5,0.5,0.4,88, 179, 252,50,0,0,0,1)
-			if distance <= 1.2 then
-				if IsControlJustPressed(0,38) then
-					TriggerServerEvent('ndk:permissao')				
-				end
-			end
-		end
-
-		end
-	Wait(sleep)
-	end
-	inMenu = false
-      SetNuiFocus(false)
-      SendNUIMessage({type = 'close'})
-end)
-
-
-function client.PertoArsenal()
-	local posPed = GetEntityCoords(PlayerPedId())
-	for _, lugares in pairs(arsenal) do
-		local x,y,z = table.unpack(lugares)
-		if GetDistanceBetweenCoords(x,y,z, posPed) < 5 then
-			return true 
-		end
-	end
+-- Função para verificar se está perto de um arsenal
+function IsNearArsenal()
+    local playerPed = PlayerPedId()
+    local playerCoords = GetEntityCoords(playerPed)
+    
+    for _, coord in pairs(arsenalCoords) do
+        local distance = #(playerCoords - coord)
+        if distance <= checkDistance then
+            return true
+        end
+    end
+    
+    return false
 end
 
-
-RegisterNetEvent('ndk:permissao')
-AddEventHandler('ndk:permissao',function()
-	inMenu = true
-	SetNuiFocus(true, true)
-	SendNUIMessage({showMenu = true})
+-- Thread principal para verificar distância
+Citizen.CreateThread(function()
+    while true do
+        local wait = 1000
+        
+        if IsNearArsenal() and not isTabletOpen then
+            wait = 0
+            
+            if not showTextUI then
+                showTextUI = true
+                SendNUIMessage({ type = 'showTextUI' })
+            end
+            
+            -- Verificar tecla E
+            if IsControlJustPressed(0, 38) then -- Tecla E
+                TriggerServerEvent('arsenal:checkPermission')
+            end
+        else
+            if showTextUI then
+                showTextUI = false
+                SendNUIMessage({ type = 'hideTextUI' })
+            end
+        end
+        
+        Wait(wait)
+    end
 end)
 
+-- Função para abrir o tablet
+function OpenTablet()
+    isTabletOpen = true
+    SetNuiFocus(true, true)
+    SendNUIMessage({ type = 'showTablet' })
+    
+    -- Esconder cursor do jogo
+    SetCursorLocation(0.5, 0.5)
+end
 
-RegisterNUICallback('NUIFocusOff', function()
-	print('toguro')
-    SetNuiFocus(false,false)
-	TransitionFromBlurred(1000)
-    SetCursorPosition(0.0,false)
-	print('felas')
-end)
-----------------------
-RegisterNUICallback('m4a1', function()
-	local ped = PlayerPedId()
-	TriggerServerEvent('ndk:permissao')
-	SetPedAmmo(ped,GetHashKey("WEAPON_SPECIALCARBINE"),0)
-	RemoveWeaponFromPed(ped,GetHashKey("WEAPON_SPECIALCARBINE"))
-	GiveWeaponToPed(ped,GetHashKey("WEAPON_CARBINERIFLE"),200,0,1)
-end)
+-- Função para fechar o tablet
+function CloseTablet()
+    isTabletOpen = false
+    SetNuiFocus(false, false)
+    SendNUIMessage({ type = 'hideTablet' })
+end
 
-RegisterNUICallback('m4a4', function()
-	local ped = PlayerPedId()
-	TriggerServerEvent('ndk:permissao')
-	SetPedAmmo(ped,GetHashKey("WEAPON_SPECIALCARBINE"),0)
-	RemoveWeaponFromPed(ped,GetHashKey("WEAPON_CARBINERIFLE"))
-	GiveWeaponToPed(ped,GetHashKey("WEAPON_SPECIALCARBINE"),200,0,1)
-end)
--------------------
-RegisterNUICallback('mp5', function()
-	local ped = PlayerPedId()
-	TriggerServerEvent('ndk:permissao')
-	SetPedAmmo(ped,GetHashKey("WEAPON_SMG"),0)
-	RemoveWeaponFromPed(ped,GetHashKey("WEAPON_COMBATPDW"))
-	GiveWeaponToPed(ped,GetHashKey("WEAPON_SMG"),200,0,1)
+-- Evento para verificar permissão
+RegisterNetEvent('arsenal:openTablet')
+AddEventHandler('arsenal:openTablet', function()
+    OpenTablet()
 end)
 
-RegisterNUICallback('mpx', function()
-	local ped = PlayerPedId()
-	TriggerServerEvent('ndk:permissao')
-	SetPedAmmo(ped,GetHashKey("WEAPON_COMBATPDW"),0)
-	RemoveWeaponFromPed(ped,GetHashKey("WEAPON_SMG"))
-	GiveWeaponToPed(ped,GetHashKey("WEAPON_COMBATPDW"),200,0,1)
-end)
--------------------
-RegisterNUICallback('shot45', function()
-	local ped = PlayerPedId()
-	TriggerServerEvent('ndk:permissao')
-	SetPedAmmo(ped,GetHashKey("WEAPON_PUMPSHOTGUN_MK2"),0)
-	GiveWeaponToPed(ped,GetHashKey("WEAPON_PUMPSHOTGUN_MK2"),100,0,1)
-end)
----------------------
-RegisterNUICallback('fiveseven', function()
-	local ped = PlayerPedId()
-	TriggerServerEvent('ndk:permissao')
-	SetPedAmmo(ped,GetHashKey("WEAPON_PISTOL_MK2"),0)
-	RemoveWeaponFromPed(ped,GetHashKey("WEAPON_COMBATPISTOL"))
-	GiveWeaponToPed(ped,GetHashKey("WEAPON_PISTOL_MK2"),250,0,1)
+-- Callbacks NUI
+RegisterNUICallback('NUIFocusOff', function(data, cb)
+    CloseTablet()
+    cb('ok')
 end)
 
-RegisterNUICallback('glock18', function()
-	local ped = PlayerPedId()
-	TriggerServerEvent('ndk:permissao')
-	SetPedAmmo(ped,GetHashKey("WEAPON_COMBATPISTOL"),0)
-	RemoveWeaponFromPed(ped,GetHashKey("WEAPON_PISTOL_MK2"))
-	GiveWeaponToPed(ped,GetHashKey("WEAPON_COMBATPISTOL"),250,0,1)
-end)
-------------------
-RegisterNUICallback('KITBASICO', function()
-	local ped = PlayerPedId()
-	TriggerServerEvent('ndk:permissao')
-	GiveWeaponToPed(ped,GetHashKey("WEAPON_NIGHTSTICK"),0,0,0)
-	GiveWeaponToPed(ped,GetHashKey("WEAPON_KNIFE"),0,0,1)
-	GiveWeaponToPed(ped,GetHashKey("WEAPON_STUNGUN"),0,0,0)
-	TriggerServerEvent('zr_arsenal:colete')
-	GiveWeaponToPed(ped,GetHashKey("WEAPON_FLASHLIGHT"),0,0,0)
-end)
----------------
-
-RegisterNUICallback('Taser', function()
-	local ped = PlayerPedId()
-	TriggerServerEvent('ndk:permissao')
-	GiveWeaponToPed(ped,GetHashKey("WEAPON_STUNGUN"),0,0,1)
-end)
-RegisterNUICallback('Lanterna', function()
-	local ped = PlayerPedId()
-	TriggerServerEvent('ndk:permissao')
-	GiveWeaponToPed(ped,GetHashKey("WEAPON_FLASHLIGHT"),0,0,1)
-end)
-RegisterNUICallback('KCT', function()
-	local ped = PlayerPedId()
-	TriggerServerEvent('ndk:permissao')
-	GiveWeaponToPed(ped,GetHashKey("WEAPON_NIGHTSTICK"),0,0,1)
-end)
-RegisterNUICallback('Faca', function()
-	local ped = PlayerPedId()
-	TriggerServerEvent('ndk:permissao')
-	GiveWeaponToPed(ped,GetHashKey("WEAPON_KNIFE"),0,0,1)
+-- Callbacks para equipar armas
+RegisterNUICallback('m4a1', function(data, cb)
+    local ped = PlayerPedId()
+    RemoveAllPedWeapons(ped, true)
+    GiveWeaponToPed(ped, GetHashKey("WEAPON_CARBINERIFLE"), 200, false, true)
+    cb('ok')
 end)
 
-RegisterNUICallback('colete', function()
-	local ped = PlayerPedId()
-	TriggerServerEvent('ndk:permissao')
-	TriggerServerEvent('zr_arsenal:colete')
+RegisterNUICallback('m4a4', function(data, cb)
+    local ped = PlayerPedId()
+    RemoveAllPedWeapons(ped, true)
+    GiveWeaponToPed(ped, GetHashKey("WEAPON_SPECIALCARBINE"), 200, false, true)
+    cb('ok')
 end)
 
-RegisterNUICallback('Limpar', function()
-	local ped = PlayerPedId()
-	TriggerServerEvent('ndk:permissao')
-	RemoveAllPedWeapons(ped,true)
+RegisterNUICallback('mp5', function(data, cb)
+    local ped = PlayerPedId()
+    RemoveAllPedWeapons(ped, true)
+    GiveWeaponToPed(ped, GetHashKey("WEAPON_SMG"), 200, false, true)
+    cb('ok')
 end)
+
+RegisterNUICallback('mpx', function(data, cb)
+    local ped = PlayerPedId()
+    RemoveAllPedWeapons(ped, true)
+    GiveWeaponToPed(ped, GetHashKey("WEAPON_COMBATPDW"), 200, false, true)
+    cb('ok')
+end)
+
+RegisterNUICallback('shot45', function(data, cb)
+    local ped = PlayerPedId()
+    RemoveAllPedWeapons(ped, true)
+    GiveWeaponToPed(ped, GetHashKey("WEAPON_PUMPSHOTGUN_MK2"), 100, false, true)
+    cb('ok')
+end)
+
+RegisterNUICallback('fiveseven', function(data, cb)
+    local ped = PlayerPedId()
+    RemoveAllPedWeapons(ped, true)
+    GiveWeaponToPed(ped, GetHashKey("WEAPON_PISTOL_MK2"), 250, false, true)
+    cb('ok')
+end)
+
+RegisterNUICallback('glock18', function(data, cb)
+    local ped = PlayerPedId()
+    RemoveAllPedWeapons(ped, true)
+    GiveWeaponToPed(ped, GetHashKey("WEAPON_COMBATPISTOL"), 250, false, true)
+    cb('ok')
+end)
+
+RegisterNUICallback('KITBASICO', function(data, cb)
+    local ped = PlayerPedId()
+    RemoveAllPedWeapons(ped, true)
+    GiveWeaponToPed(ped, GetHashKey("WEAPON_NIGHTSTICK"), 0, false, true)
+    GiveWeaponToPed(ped, GetHashKey("WEAPON_KNIFE"), 0, false, true)
+    GiveWeaponToPed(ped, GetHashKey("WEAPON_STUNGUN"), 0, false, true)
+    GiveWeaponToPed(ped, GetHashKey("WEAPON_FLASHLIGHT"), 0, false, true)
+    SetPedArmour(ped, 100)
+    cb('ok')
+end)
+
+RegisterNUICallback('Taser', function(data, cb)
+    local ped = PlayerPedId()
+    GiveWeaponToPed(ped, GetHashKey("WEAPON_STUNGUN"), 0, false, true)
+    cb('ok')
+end)
+
+RegisterNUICallback('Lanterna', function(data, cb)
+    local ped = PlayerPedId()
+    GiveWeaponToPed(ped, GetHashKey("WEAPON_FLASHLIGHT"), 0, false, true)
+    cb('ok')
+end)
+
+RegisterNUICallback('KCT', function(data, cb)
+    local ped = PlayerPedId()
+    GiveWeaponToPed(ped, GetHashKey("WEAPON_NIGHTSTICK"), 0, false, true)
+    cb('ok')
+end)
+
+RegisterNUICallback('Faca', function(data, cb)
+    local ped = PlayerPedId()
+    GiveWeaponToPed(ped, GetHashKey("WEAPON_KNIFE"), 0, false, true)
+    cb('ok')
+end)
+
+RegisterNUICallback('colete', function(data, cb)
+    local ped = PlayerPedId()
+    SetPedArmour(ped, 100)
+    cb('ok')
+end)
+
+RegisterNUICallback('Limpar', function(data, cb)
+    local ped = PlayerPedId()
+    RemoveAllPedWeapons(ped, true)
+    SetPedArmour(ped, 0)
+    cb('ok')
+end)
+
+-- Export para outras scripts
+function client.GetTabletStatus()
+    return isTabletOpen
+end
+
+function client.SetTabletStatus(status)
+    isTabletOpen = status
+    if status then
+        OpenTablet()
+    else
+        CloseTablet()
+    end
+end

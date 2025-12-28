@@ -4,183 +4,505 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Tablet Arsenal - Polícia</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="transition.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
     
-    <div class="all" style = 'display: none'>
-        <header>
-            <div class="title-container">
-                <img src="images/voidpng2.png" alt="">
-                <p>ARSENAL POLÍCIA</p>
+    <!-- Tablet Container -->
+    <div class="tablet-container" style="display: none">
+        <div class="tablet-screen">
+            <!-- Tablet Top Bar -->
+            <div class="tablet-top-bar">
+                <div class="tablet-time">12:00</div>
+                <div class="tablet-battery">
+                    <i class="fas fa-battery-full"></i>
+                    <span>100%</span>
+                </div>
             </div>
-
-            <div class="filter-container">
-                <p class ='filter active-filter' onclick = 'changeFilter(event)' >ARMAS DE FOGO</p>
-                <p class = 'filter'  onclick = 'changeFilter(event)'>UTILITÁRIOS</p>
+            
+            <!-- Tablet Header -->
+            <div class="tablet-header">
+                <div class="tablet-logo">
+                    <img src="images/voidpng2.png" alt="Logo">
+                    <h1>ARSENAL DIGITAL</h1>
+                    <p class="tablet-subtitle">SISTEMA DE ARMAMENTO</p>
+                </div>
             </div>
-        </header>
-
-        <main>
-            <aside class="chooseGun-container">
-                <h1 class = 'main-title'>ARMAS DE FOGO</h1>
-
-
-                <div class="unit-gun gun" onmouseover="showGun(event)" onmouseleave="hideGun(event)" data-name = 'M4A1' data-status = '7|4|6' data-url = 'images/carbinerifle.png'> 
-                    <div class="img-container">
-                        <img src="images/carbinerifle.png" alt="">
+            
+            <!-- Navigation Tabs -->
+            <div class="tablet-nav">
+                <button class="nav-btn active" data-tab="firearms">
+                    <i class="fas fa-gun"></i>
+                    <span>ARMAS DE FOGO</span>
+                </button>
+                <button class="nav-btn" data-tab="utilities">
+                    <i class="fas fa-toolbox"></i>
+                    <span>UTILITÁRIOS</span>
+                </button>
+                <button class="nav-btn" data-tab="kits">
+                    <i class="fas fa-suitcase"></i>
+                    <span>KITS</span>
+                </button>
+                <button class="nav-btn close-btn" id="close-tablet">
+                    <i class="fas fa-power-off"></i>
+                    <span>FECHAR</span>
+                </button>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="tablet-content">
+                <!-- Firearms Tab -->
+                <div class="tab-content active" id="firearms">
+                    <h2 class="tab-title">ARMAS DE FOGO</h2>
+                    <div class="weapons-grid">
+                        <!-- Weapon Card 1 -->
+                        <div class="weapon-card" data-weapon="M4A1" data-stats="7|4|6" data-img="images/carbinerifle.png">
+                            <div class="weapon-img">
+                                <img src="images/carbinerifle.png" alt="M4A1">
+                            </div>
+                            <div class="weapon-info">
+                                <h3>M4A1</h3>
+                                <div class="weapon-stats">
+                                    <div class="stat">
+                                        <span class="stat-label">Poder</span>
+                                        <div class="stat-bar">
+                                            <div class="stat-fill" data-stat="c" style="width: 70%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-label">Precisão</span>
+                                        <div class="stat-bar">
+                                            <div class="stat-fill" data-stat="r" style="width: 40%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-label">Controle</span>
+                                        <div class="stat-bar">
+                                            <div class="stat-fill" data-stat="d" style="width: 60%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="equip-btn" data-id="m4a1">
+                                    <i class="fas fa-check"></i>
+                                    EQUIPAR
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Weapon Card 2 -->
+                        <div class="weapon-card" data-weapon="PARAFAL" data-stats="7|5|6" data-img="images/specialcarbine.png">
+                            <div class="weapon-img">
+                                <img src="images/specialcarbine.png" alt="PARAFAL">
+                            </div>
+                            <div class="weapon-info">
+                                <h3>PARAFAL 7.62</h3>
+                                <div class="weapon-stats">
+                                    <div class="stat">
+                                        <span class="stat-label">Poder</span>
+                                        <div class="stat-bar">
+                                            <div class="stat-fill" data-stat="c" style="width: 70%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-label">Precisão</span>
+                                        <div class="stat-bar">
+                                            <div class="stat-fill" data-stat="r" style="width: 50%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-label">Controle</span>
+                                        <div class="stat-bar">
+                                            <div class="stat-fill" data-stat="d" style="width: 60%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="equip-btn" data-id="m4a4">
+                                    <i class="fas fa-check"></i>
+                                    EQUIPAR
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Weapon Card 3 -->
+                        <div class="weapon-card" data-weapon="MP5" data-stats="8|3|6" data-img="images/smg.png">
+                            <div class="weapon-img">
+                                <img src="images/smg.png" alt="MP5">
+                            </div>
+                            <div class="weapon-info">
+                                <h3>MP5</h3>
+                                <div class="weapon-stats">
+                                    <div class="stat">
+                                        <span class="stat-label">Poder</span>
+                                        <div class="stat-bar">
+                                            <div class="stat-fill" data-stat="c" style="width: 80%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-label">Precisão</span>
+                                        <div class="stat-bar">
+                                            <div class="stat-fill" data-stat="r" style="width: 30%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-label">Controle</span>
+                                        <div class="stat-bar">
+                                            <div class="stat-fill" data-stat="d" style="width: 60%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="equip-btn" data-id="mp5">
+                                    <i class="fas fa-check"></i>
+                                    EQUIPAR
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Weapon Card 4 -->
+                        <div class="weapon-card" data-weapon="MPX" data-stats="7|4|7" data-img="images/mpx.png">
+                            <div class="weapon-img">
+                                <img src="images/mpx.png" alt="MPX">
+                            </div>
+                            <div class="weapon-info">
+                                <h3>MPX</h3>
+                                <div class="weapon-stats">
+                                    <div class="stat">
+                                        <span class="stat-label">Poder</span>
+                                        <div class="stat-bar">
+                                            <div class="stat-fill" data-stat="c" style="width: 70%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-label">Precisão</span>
+                                        <div class="stat-bar">
+                                            <div class="stat-fill" data-stat="r" style="width: 40%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-label">Controle</span>
+                                        <div class="stat-bar">
+                                            <div class="stat-fill" data-stat="d" style="width: 70%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="equip-btn" data-id="mpx">
+                                    <i class="fas fa-check"></i>
+                                    EQUIPAR
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Weapon Card 5 -->
+                        <div class="weapon-card" data-weapon="SHOTGUN" data-stats="2|7|3" data-img="images/pumpshotgun.png">
+                            <div class="weapon-img">
+                                <img src="images/pumpshotgun.png" alt="SHOTGUN">
+                            </div>
+                            <div class="weapon-info">
+                                <h3>SHOTGUN</h3>
+                                <div class="weapon-stats">
+                                    <div class="stat">
+                                        <span class="stat-label">Poder</span>
+                                        <div class="stat-bar">
+                                            <div class="stat-fill" data-stat="c" style="width: 20%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-label">Precisão</span>
+                                        <div class="stat-bar">
+                                            <div class="stat-fill" data-stat="r" style="width: 70%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-label">Controle</span>
+                                        <div class="stat-bar">
+                                            <div class="stat-fill" data-stat="d" style="width: 30%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="equip-btn" data-id="shot45">
+                                    <i class="fas fa-check"></i>
+                                    EQUIPAR
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Weapon Card 6 -->
+                        <div class="weapon-card" data-weapon="FIVE SEVEN" data-stats="4|4|4" data-img="images/pistolmk2.png">
+                            <div class="weapon-img">
+                                <img src="images/pistolmk2.png" alt="FIVE SEVEN">
+                            </div>
+                            <div class="weapon-info">
+                                <h3>FIVE SEVEN</h3>
+                                <div class="weapon-stats">
+                                    <div class="stat">
+                                        <span class="stat-label">Poder</span>
+                                        <div class="stat-bar">
+                                            <div class="stat-fill" data-stat="c" style="width: 40%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-label">Precisão</span>
+                                        <div class="stat-bar">
+                                            <div class="stat-fill" data-stat="r" style="width: 40%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-label">Controle</span>
+                                        <div class="stat-bar">
+                                            <div class="stat-fill" data-stat="d" style="width: 40%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="equip-btn" data-id="fiveseven">
+                                    <i class="fas fa-check"></i>
+                                    EQUIPAR
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Weapon Card 7 -->
+                        <div class="weapon-card" data-weapon="GLOCK 18" data-stats="4|4|4" data-img="images/combatpistol.png">
+                            <div class="weapon-img">
+                                <img src="images/combatpistol.png" alt="GLOCK 18">
+                            </div>
+                            <div class="weapon-info">
+                                <h3>GLOCK 18</h3>
+                                <div class="weapon-stats">
+                                    <div class="stat">
+                                        <span class="stat-label">Poder</span>
+                                        <div class="stat-bar">
+                                            <div class="stat-fill" data-stat="c" style="width: 40%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-label">Precisão</span>
+                                        <div class="stat-bar">
+                                            <div class="stat-fill" data-stat="r" style="width: 40%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-label">Controle</span>
+                                        <div class="stat-bar">
+                                            <div class="stat-fill" data-stat="d" style="width: 40%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="equip-btn" data-id="glock18">
+                                    <i class="fas fa-check"></i>
+                                    EQUIPAR
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Clear Weapons Card -->
+                        <div class="weapon-card clear-card" data-weapon="GUARDAR ARMAS">
+                            <div class="weapon-img">
+                                <img src="images/ammo.png" alt="GUARDAR">
+                            </div>
+                            <div class="weapon-info">
+                                <h3>GUARDAR ARMAS</h3>
+                                <p class="clear-text">Remover todas as armas equipadas</p>
+                                <button class="equip-btn clear-btn" data-id="Limpar">
+                                    <i class="fas fa-box-archive"></i>
+                                    GUARDAR
+                                </button>
+                            </div>
+                        </div>
                     </div>
-                    <p>M4A1</p>
-                    <button  onclick = 'sendData(event)' data-id = 'm4a1'  style = 'display: none'>Equipar</button>
                 </div>
                 
-                <div class="unit-gun gun"  onmouseover="showGun(event)" onmouseleave="hideGun(event)" data-name = 'PARAFAL 7.62' data-status = '7|5|6' data-url = 'images/specialcarbine.png'> 
-                    <div class="img-container">
-                        <img src="images/specialcarbine.png" alt="">
-                    </div>
-                    <p>PARAFAL</p>
-                    <button onclick = 'sendData(event)' data-id = 'm4a4'  style = 'display: none'>Equipar</button>
-                </div>
-
-                <div class="unit-gun gun"  onmouseover="showGun(event)" onmouseleave="hideGun(event)" data-name = 'MP5' data-status = '8|3|6' data-url = 'images/smg.png'> 
-                    <div class="img-container">
-                        <img src="images/smg.png" alt="">
-                    </div>
-                    <p>MP5</p>
-                    <button onclick = 'sendData(event)' data-id = 'mp5'  style = 'display: none'>Equipar</button>
-                </div>
-
-                <div class="unit-gun gun"  onmouseover="showGun(event)" onmouseleave="hideGun(event)" data-name = 'MPX' data-status = '7|4|7' data-url = 'images/mpx.png'> 
-                    <div class="img-container">
-                        <img src="images/mpx.png" alt="">
-                    </div>
-                    <p>MPX</p>
-                    <button onclick = 'sendData(event)' data-id = 'mpx'  style = 'display: none'>Equipar</button>
-                </div>
-
-
-
-                <div class="unit-gun gun"  onmouseover="showGun(event)" onmouseleave="hideGun(event)" data-name = 'SHOTGUN' data-status = '2|7|3' data-url = 'images/pumpshotgun.png'> 
-                    <div class="img-container">
-                        <img src="images/pumpshotgun.png" alt="">
-                    </div>
-                    <p>SHOTGUN</p>
-                    <button onclick = 'sendData(event)' data-id = 'shot45'  style = 'display: none'>Equipar</button>
-                </div>
-
-                <div class="unit-gun gun"  onmouseover="showGun(event)" onmouseleave="hideGun(event)" data-name = 'FIVE SEVEN' data-status = '4|4|4' data-url = 'images/pistolmk2.png'>
-                    <div class="img-container" style = 'justify-content: center;'>
-                        <img src="images/pistolmk2.png" alt="">
-                    </div>
-                    <p>FIVE SEVEN</p>
-                    <button  onclick = 'sendData(event)' data-id = 'fiveseven' style = 'display: none'>Equipar</button>
-                </div>
-
-                <div class="unit-gun gun"  onmouseover="showGun(event)" onmouseleave="hideGun(event)" data-name = 'GLOCK 18' data-status = '4|4|4' data-url = 'images/combatpistol.png'>
-                    <div class="img-container" style = 'justify-content: center;'>
-                        <img src="images/combatpistol.png" alt="">
-                    </div>
-                    <p>GLOCK 18</p>
-                    <button  onclick = 'sendData(event)' data-id = 'glock18' style = 'display: none'>Equipar</button>
-                </div>
-
-
-                <div class="unit-gun gun"  onmouseover="showGun(event)" onmouseleave="hideGun(event)" data-name = 'GUARDAR ARMAS' data-status = '0|0|0' data-url = 'images/ammo.png'>
-                    <div class="img-container" style = 'justify-content: center;'>
-                        <img src="images/ammo.png" alt="">
-                    </div>
-                    <p>GUARDAR</p>
-                    <button  onclick = 'sendData(event)' data-id = 'Limpar' style = 'display: none'>LIMPAR</button>
-                </div>
-
-                <!-- ============================================================================================================================================================================================ -->
-
-                <div style = 'display: none' class="unit-gun pass"  onmouseover="showGun(event)" onmouseleave="hideGun(event)" data-name = 'TASER' data-status = '2|0|0' data-url = 'images\choque.png'>
-                    <div class="img-container" style = 'justify-content: center;'>
-                        <img src="images/choque.png" alt="">
-                    </div>
-                    <p>TASER</p>
-                    <button  onclick = 'sendData(event)' data-id = 'Taser' style = 'display: none'>Equipar</button>
-                </div>
-
-                <div style = 'display: none;' class="unit-gun pass"  onmouseover="showGun(event)" onmouseleave="hideGun(event)" data-name = 'CASSETETE' data-status = '2|2|0' data-url = 'images/cacetete.png'>
-                    <div class="img-container" style = 'justify-content: center;'>
-                        <img  src="images/cacetete.png" alt="">
-                    </div>
-                    <p>CASSETETE</p>
-                    <button  onclick = 'sendData(event)' data-id = 'KCT' style = 'display: none'>Equipar</button>
-                </div>
-
-                <div style = 'display: none;' class="unit-gun pass"  onmouseover="showGun(event)" onmouseleave="hideGun(event)" data-name = 'FACA' data-status = '2|2|0' data-url = 'images/faca.png'>
-                    <div class="img-container" style = 'justify-content: center;'>
-                        <img  src="images/faca.png" alt="">
-                    </div>
-                    <p>FACA</p>
-                    <button  onclick = 'sendData(event)' data-id = 'Faca' style = 'display: none'>Equipar</button>
-                </div>
-
-                <div style = 'display: none;' class="unit-gun pass"  onmouseover="showGun(event)" onmouseleave="hideGun(event)" data-name = 'LANTERNA' data-status = '0|0|0' data-url = 'images\lanterna.png'>
-                    <div class="img-container" style = 'justify-content: center;'>
-                        <img style = 'height: 30px' src="images/lanterna.png" alt="">
-                    </div>
-                    <p>LANTERNA</p>
-                    <button  onclick = 'sendData(event)' data-id = 'Lanterna' style = 'display: none'>Equipar</button>
-                </div>
-
-                <div style = 'display: none;' class="unit-gun pass"  onmouseover="showGun(event)" onmouseleave="hideGun(event)" data-name = 'COLETE' data-status = '0|0|0' data-url = 'images/colete1.png'>
-                    <div class="img-container" style = 'justify-content: center;'>
-                        <img  src="images/colete1.png" alt="">
-                    </div>
-                    <p>COLETE</p>
-                    <button  onclick = 'sendData(event)' data-id = 'colete' style = 'display: none'>Equipar</button>
-                </div>
-
-                <div style = 'display: none;' class="unit-gun pass"  onmouseover="showGun(event)" onmouseleave="hideGun(event)" data-name = 'GUARDAR ARMAS' data-status = '0|0|0' data-url = 'images/ammo.png'>
-                    <div class="img-container" style = 'justify-content: center;'>
-                        <img  src="images/ammo.png" alt="">
-                    </div>
-                    <p>GUARDAR</p>
-                    <button  onclick = 'sendData(event)' data-id = 'Limpar' style = 'display: none'>Equipar</button>
-                </div>
-
-
-            </aside>
-
-            <aside style = "display: none" class="gunInf-container">
-                <h1 class="mainTitle">MPX</h1>
-                <div class = 'fullImg-container'>
-                    <img class="bigImage" src="images/carbine-rifle-mk2.png" alt="">
-                </div>
-                <div class="status-container">
-                    <div class="status-unit">
-                        <div class = 'spec-info'>
-                            <p>C</p>
-                            <div class="empyt">
-                                <div class="fill C width">9/10</div>
+                <!-- Utilities Tab -->
+                <div class="tab-content" id="utilities">
+                    <h2 class="tab-title">UTILITÁRIOS</h2>
+                    <div class="utilities-grid">
+                        <!-- Utility Card 1 -->
+                        <div class="utility-card" data-weapon="TASER" data-stats="2|0|0" data-img="images/choque.png">
+                            <div class="utility-img">
+                                <img src="images/choque.png" alt="TASER">
+                            </div>
+                            <div class="utility-info">
+                                <h3>TASER</h3>
+                                <p class="utility-desc">Arma de eletrochoque não letal</p>
+                                <button class="equip-btn utility-btn" data-id="Taser">
+                                    <i class="fas fa-bolt"></i>
+                                    EQUIPAR
+                                </button>
                             </div>
                         </div>
-                        <div class = 'spec-info'>
-                            <p>R</p>
-                            <div class="empyt">
-                                <div class="fill R width" >7/10</div>
+                        
+                        <!-- Utility Card 2 -->
+                        <div class="utility-card" data-weapon="CASSETETE" data-stats="2|2|0" data-img="images/cacetete.png">
+                            <div class="utility-img">
+                                <img src="images/cacetete.png" alt="CASSETETE">
+                            </div>
+                            <div class="utility-info">
+                                <h3>CASSETETE</h3>
+                                <p class="utility-desc">Arma de impacto policial</p>
+                                <button class="equip-btn utility-btn" data-id="KCT">
+                                    <i class="fas fa-hammer"></i>
+                                    EQUIPAR
+                                </button>
                             </div>
                         </div>
-                        <div class = 'spec-info'>
-                            <p>D</p>
-                            <div class="empyt">
-                                <div class="fill D width">4/10</div>
+                        
+                        <!-- Utility Card 3 -->
+                        <div class="utility-card" data-weapon="FACA" data-stats="2|2|0" data-img="images/faca.png">
+                            <div class="utility-img">
+                                <img src="images/faca.png" alt="FACA">
+                            </div>
+                            <div class="utility-info">
+                                <h3>FACA TÁTICA</h3>
+                                <p class="utility-desc">Faca de combate policial</p>
+                                <button class="equip-btn utility-btn" data-id="Faca">
+                                    <i class="fas fa-dagger"></i>
+                                    EQUIPAR
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Utility Card 4 -->
+                        <div class="utility-card" data-weapon="LANTERNA" data-stats="0|0|0" data-img="images/lanterna.png">
+                            <div class="utility-img">
+                                <img src="images/lanterna.png" alt="LANTERNA">
+                            </div>
+                            <div class="utility-info">
+                                <h3>LANTERNA</h3>
+                                <p class="utility-desc">Lanterna tática policial</p>
+                                <button class="equip-btn utility-btn" data-id="Lanterna">
+                                    <i class="fas fa-lightbulb"></i>
+                                    EQUIPAR
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Utility Card 5 -->
+                        <div class="utility-card" data-weapon="COLETE" data-stats="0|0|0" data-img="images/colete1.png">
+                            <div class="utility-img">
+                                <img src="images/colete1.png" alt="COLETE">
+                            </div>
+                            <div class="utility-info">
+                                <h3>COLETE BALÍSTICO</h3>
+                                <p class="utility-desc">Colete à prova de balas</p>
+                                <button class="equip-btn utility-btn" data-id="colete">
+                                    <i class="fas fa-shield-alt"></i>
+                                    EQUIPAR
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Clear Utilities Card -->
+                        <div class="utility-card clear-utility-card" data-weapon="GUARDAR UTILITÁRIOS">
+                            <div class="utility-img">
+                                <img src="images/ammo.png" alt="GUARDAR">
+                            </div>
+                            <div class="utility-info">
+                                <h3>GUARDAR TUDO</h3>
+                                <p class="utility-desc">Remover todos os itens equipados</p>
+                                <button class="equip-btn clear-btn" data-id="Limpar">
+                                    <i class="fas fa-box-archive"></i>
+                                    GUARDAR
+                                </button>
                             </div>
                         </div>
                     </div>
                 </div>
-            </aside>
-        </main>
+                
+                <!-- Kits Tab -->
+                <div class="tab-content" id="kits">
+                    <h2 class="tab-title">KITS POLICIAIS</h2>
+                    <div class="kits-grid">
+                        <!-- Kit Card 1 -->
+                        <div class="kit-card">
+                            <div class="kit-header">
+                                <i class="fas fa-star"></i>
+                                <h3>KIT BÁSICO</h3>
+                            </div>
+                            <div class="kit-items">
+                                <div class="kit-item">
+                                    <img src="images/cacetete.png" alt="Cassetete">
+                                    <span>Cassetete</span>
+                                </div>
+                                <div class="kit-item">
+                                    <img src="images/choque.png" alt="Taser">
+                                    <span>Taser</span>
+                                </div>
+                                <div class="kit-item">
+                                    <img src="images/faca.png" alt="Faca">
+                                    <span>Faca</span>
+                                </div>
+                                <div class="kit-item">
+                                    <img src="images/colete1.png" alt="Colete">
+                                    <span>Colete</span>
+                                </div>
+                            </div>
+                            <p class="kit-desc">Equipamento padrão para patrulha</p>
+                            <button class="equip-btn kit-btn" data-id="KITBASICO">
+                                <i class="fas fa-suitcase"></i>
+                                EQUIPAR KIT
+                            </button>
+                        </div>
+                        
+                        <!-- Kit Card 2 -->
+                        <div class="kit-card">
+                            <div class="kit-header">
+                                <i class="fas fa-shield-alt"></i>
+                                <h3>KIT DE COMBATE</h3>
+                            </div>
+                            <div class="kit-items">
+                                <div class="kit-item">
+                                    <img src="images/carbinerifle.png" alt="M4A1">
+                                    <span>M4A1</span>
+                                </div>
+                                <div class="kit-item">
+                                    <img src="images/pistolmk2.png" alt="Five Seven">
+                                    <span>Five Seven</span>
+                                </div>
+                                <div class="kit-item">
+                                    <img src="images/colete1.png" alt="Colete">
+                                    <span>Colete</span>
+                                </div>
+                            </div>
+                            <p class="kit-desc">Equipamento para operações especiais</p>
+                            <button class="equip-btn kit-btn" data-id="m4a1">
+                                <i class="fas fa-crosshairs"></i>
+                                EQUIPAR KIT
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tablet Footer -->
+            <div class="tablet-footer">
+                <div class="tablet-status">
+                    <i class="fas fa-wifi"></i>
+                    <span>CONECTADO</span>
+                    <i class="fas fa-signal"></i>
+                    <span>100%</span>
+                </div>
+                <div class="tablet-user">
+                    <i class="fas fa-user-shield"></i>
+                    <span>AGENTE POLICIAL</span>
+                </div>
+            </div>
+        </div>
     </div>
-
-    <div class="black-screen" style = 'display: none'></div>
-
+    
+    <!-- Text UI (E Para Acessar) -->
+    <div class="text-ui" style="display: none">
+        <div class="text-ui-container">
+            <div class="text-ui-icon">
+                <i class="fas fa-tablet-alt"></i>
+            </div>
+            <div class="text-ui-text">
+                <span class="text-ui-key">[E]</span>
+                <span class="text-ui-action">PARA ACESSAR O ARSENAL</span>
+            </div>
+        </div>
+    </div>
+    
     <script src="script.js"></script>
 </body>
-</html> 
+</html>
